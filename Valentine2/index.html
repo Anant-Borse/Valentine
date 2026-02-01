@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be my Valentine?❤️</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container" id="main-content">
+      <div class="gif-container">
+        <img id="cat1" src="assets/Love You Cat GIF.gif" alt="hehe" />
+      </div>
+      <h1 id="question">Will you be my Valentine?</h1>
+      <div class="buttons">
+        <button id="yesBtn" class="btn" onclick="acceptLove()">Yes 🥺</button>
+        <button id="noBtn" class="btn" onclick="rejectLove()">No 💔</button>
+      </div>
+    </div>
+
+    <div id="success-message">
+      <img
+        id="cat2"
+        src="assets/In Love Cat GIF.gif"
+        style="width: 300px; border-radius: 20px"
+        alt="hehe2"
+      />
+      <h1>Huhhh...Congrats on being my valentine😏muahhh😁💕</h1>
+      <h3>I LOVE YOUUUUU💌</h3>
+    </div>
+    <script>
+      let yesButtonSize = 1.2;
+      let count = 0;
+      const sadGifs = [
+        "assets/Sad Guy GIF.gif",
+        "assets/Man Crying Crying GIF.gif",
+        "assets/Cry Crying GIF by Sad Hamster.gif",
+      ];
+      const phrases = [
+        "No",
+        "Are you sure?",
+        "Pakka?",
+        "Bagh hhh...!",
+        "Last chance •`_´•",
+        "Don't do this",
+        "I'm gonna cry ಥ_ಥ",
+        "You're breaking my heart Damle ;(",
+        "Pls...",
+        "Okay fine, just click YES!",
+      ];
+
+      function rejectLove() {
+        count++;
+        //YEs
+        yesButtonSize += 0.5;
+        const yesBtn = document.getElementById("yesBtn");
+        yesBtn.style.fontSize = yesButtonSize + "rem";
+        yesBtn.style.padding =
+          yesButtonSize * 10 + "px " + yesButtonSize * 20 + "px";
+
+        //No
+        const noBtn = document.getElementById("noBtn");
+        noBtn.innerText = phrases[Math.min(count, phrases.length - 1)];
+        const catImg = document.getElementById("cat1");
+        const imageIndex = (count - 1) % sadGifs.length;
+        catImg.src = sadGifs[imageIndex];
+      }
+      function acceptLove() {
+        document.getElementById("main-content").style.display = "none";
+        const successMsg = document.getElementById("success-message");
+        successMsg.style.display = "flex";
+        successMsg.style.flexDirection = "column";
+        successMsg.style.alignItems = "center";
+
+        // Confetti effect (optional simplified version using emojis)
+        document.body.style.backgroundColor = "#ffc1e3";
+      }
+    </script>
+  </body>
+</html>
